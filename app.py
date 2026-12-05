@@ -56,7 +56,7 @@ df["Daily Return"] = df["Close"].pct_change()
 st.header("1. Recent Data")
 summary = df.tail(10).copy()
 summary["Daily Return %"] = (summary["Daily Return"] * 100).round(2)
-st.dataframe(summary.drop(columns="Daily Return").round(2), use_container_width=True)
+st.dataframe(summary.drop(columns="Daily Return").round(2))
 
 
 # 3. TECHNICAL ANALYSIS: Simple Moving Averages (SMA)
@@ -82,7 +82,7 @@ basket = load_basket(tuple(DEFAULT_TICKERS), period)
 dropped = set(DEFAULT_TICKERS) - set(basket.columns)
 if dropped:
     st.warning(f"Skipped (not enough history on Yahoo Finance): {', '.join(dropped)}")
-corr = basket.pct_change().dropna().corr()              
+corr = basket.pct_change().dropna().corr()             
 fig, ax = plt.subplots(figsize=(7, 5))
 sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm", vmin=-1, vmax=1, ax=ax)
 st.pyplot(fig)
